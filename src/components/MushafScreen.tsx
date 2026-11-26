@@ -283,7 +283,13 @@ export const MushafScreen: React.FC = () => {
 
   const cycleFrameColor = () => {
     setFrameColor((prev) =>
-      prev === 'emerald' ? 'brown' : prev === 'brown' ? 'original' : 'emerald'
+      prev === 'emerald'
+        ? 'brown'
+        : prev === 'brown'
+        ? 'gray'
+        : prev === 'gray'
+        ? 'original'
+        : 'emerald'
     );
   };
 
@@ -302,6 +308,14 @@ export const MushafScreen: React.FC = () => {
         bg: 'rgba(180, 83, 9, 0.12)',
         border: '#92400E',
         text: '#92400E',
+      };
+    }
+    if (frameColor === 'gray') {
+      return {
+        label: 'إطار رمادي',
+        bg: 'rgba(107, 114, 128, 0.14)',
+        border: '#4B5563',
+        text: '#4B5563',
       };
     }
     return {
@@ -1005,7 +1019,7 @@ export const MushafScreen: React.FC = () => {
                         borderColor: frameColorButtonConfig.border,
                         color: frameColorButtonConfig.text,
                       }}
-                      title="تبديل لون إطار المصحف (أخضر / بني / أزرق)"
+                      title="تبديل لون إطار المصحف (أخضر / بني / رمادي / أزرق)"
                     >
                       {frameColorButtonConfig.label}
                     </button>

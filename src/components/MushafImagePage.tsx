@@ -298,7 +298,7 @@ export const MushafImagePage: React.FC<MushafImagePageProps> = ({
       ? wordRectsMap.get(activeVoiceWordKey) ?? null
       : null;
 
-  // حساب فلتر الألوان: أخضر زمردي، بني مذهب، أسود فاخر، أو الأزرق الأصلي
+  // حساب فلتر الألوان: أخضر زمردي، بني مذهب، رمادي أنيق، أو الأزرق الأصلي
   const imgFilter = useMemo(() => {
     if (theme === 'dark') {
       return 'invert(0.92) hue-rotate(130deg) contrast(1.06)';
