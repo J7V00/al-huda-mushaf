@@ -1,0 +1,216 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: 'UthmanicHafs';
+  src: url('https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2')
+    format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-canvas: #FAF6EE;
+  --bg-surface: #EFEAE0;
+  --bg-elevated: #FFFFFF;
+  --mushaf-paper: #FCF9F2;
+  --mushaf-ink: #141C18;
+  --text-primary: #141C18;
+  --text-secondary: #53645B;
+  --border-hairline: rgba(6, 78, 59, 0.16);
+
+  /* Classic Madani Mushaf Emerald Green & Gold Theme */
+  --mushaf-frame: #064E3B;
+  --mushaf-frame-outer: #064E3B;
+  --mushaf-frame-inner: #10B981;
+  --mushaf-band: #064E3B;
+  --mushaf-gold: #D97706;
+  --mushaf-badge: #BCE0BD;
+  --mushaf-rosette: #064E3B;
+  --mushaf-spine: #064E3B;
+  --mushaf-highlight-bg: rgba(16, 185, 129, 0.16);
+  --mushaf-highlight-border: rgba(6, 78, 59, 0.45);
+  --lafz-jalalah: #C0392B;
+
+  --accent-emerald: #064E3B;
+  --accent-emerald-hover: #04392B;
+  --accent-emerald-soft: rgba(6, 78, 59, 0.12);
+  --accent-gold: #D97706;
+  --accent-gold-soft: rgba(217, 119, 6, 0.15);
+  --accent-danger: #B42318;
+  --accent-danger-soft: rgba(180, 35, 24, 0.12);
+}
+
+html.sepia {
+  --bg-canvas: #F1E6D2;
+  --bg-surface: #E7D8BE;
+  --bg-elevated: #FBF4E6;
+  --mushaf-paper: #F7ECDA;
+  --mushaf-ink: #1F160D;
+  --text-primary: #23190E;
+  --text-secondary: #66523C;
+  --border-hairline: rgba(6, 78, 59, 0.22);
+
+  --mushaf-frame: #064E3B;
+  --mushaf-frame-outer: #064E3B;
+  --mushaf-frame-inner: #10B981;
+  --mushaf-band: #064E3B;
+  --mushaf-gold: #D97706;
+  --mushaf-badge: #BCE0BD;
+  --mushaf-rosette: #064E3B;
+  --mushaf-spine: #064E3B;
+  --mushaf-highlight-bg: rgba(16, 185, 129, 0.18);
+  --mushaf-highlight-border: rgba(6, 78, 59, 0.5);
+  --lafz-jalalah: #C0392B;
+
+  --accent-emerald: #064E3B;
+  --accent-emerald-hover: #04392B;
+  --accent-emerald-soft: rgba(6, 78, 59, 0.12);
+  --accent-gold: #D97706;
+  --accent-gold-soft: rgba(217, 119, 6, 0.16);
+  --accent-danger: #A6261B;
+  --accent-danger-soft: rgba(166, 38, 27, 0.12);
+}
+
+html.dark {
+  --bg-canvas: #0B0F0E;
+  --bg-surface: #121A17;
+  --bg-elevated: #151F1B;
+  --mushaf-paper: #121A17;
+  --mushaf-ink: #F2F5F3;
+  --text-primary: #F0F5F2;
+  --text-secondary: #9BB0A6;
+  --border-hairline: rgba(16, 185, 129, 0.22);
+
+  --mushaf-frame: #10B981;
+  --mushaf-frame-outer: #059669;
+  --mushaf-frame-inner: #34D399;
+  --mushaf-band: #064E3B;
+  --mushaf-gold: #F59E0B;
+  --mushaf-badge: #13382C;
+  --mushaf-rosette: #065F46;
+  --mushaf-spine: #10B981;
+  --mushaf-highlight-bg: rgba(16, 185, 129, 0.22);
+  --mushaf-highlight-border: rgba(52, 211, 153, 0.55);
+  --lafz-jalalah: #F87171;
+
+  --accent-emerald: #10B981;
+  --accent-emerald-hover: #34D399;
+  --accent-emerald-soft: rgba(16, 185, 129, 0.2);
+  --accent-gold: #F59E0B;
+  --accent-gold-soft: rgba(245, 158, 11, 0.18);
+  --accent-danger: #F97066;
+  --accent-danger-soft: rgba(249, 112, 102, 0.16);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  html.dark body {
+    letter-spacing: 0.005em;
+  }
+}
+
+.font-quran {
+  font-family: 'Amiri Quran', 'Scheherazade New', 'UthmanicHafs', serif;
+  font-feature-settings: 'liga' 1, 'calt' 1, 'mark' 1, 'mkmk' 1;
+}
+
+.font-surah-title {
+  font-family: 'Aref Ruqaa', 'Amiri Quran', 'Scheherazade New', serif;
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Emerald & Gold Double Frame for Mushaf Reader */
+.mushaf-double-frame {
+  position: relative;
+  background-color: var(--mushaf-paper);
+  border: 2px solid var(--mushaf-frame-outer);
+  padding: 2px;
+}
+
+.mushaf-double-frame-inner {
+  background-color: var(--mushaf-paper);
+  border: 1px solid var(--mushaf-frame-inner);
+}
+
+/* Subtle Islamic geometric lattice pattern for emerald header & dock */
+.islamic-lattice-bg {
+  background-color: #064E3B;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(217, 119, 6, 0.22) 1px, transparent 0),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%);
+  background-size: 24px 24px;
+}
+
+/* Active recited Ayah highlight in crisp Emerald-Gold tint */
+.active-ayah {
+  background-color: rgba(16, 185, 129, 0.16);
+  border-bottom: 2px solid #059669;
+  border-radius: 6px;
+  padding: 1px 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 140ms ease;
+}
+
+.ayah-highlight-box {
+  background-color: rgba(217, 119, 6, 0.16);
+  border-radius: 6px;
+  padding: 1px 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 140ms ease;
+}
+
+.mushaf-word {
+  transition: color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes mic-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-mic-ring {
+  animation: mic-ring 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mic-ring {
+    animation: none;
+  }
+  .mushaf-word {
+    transition: none;
+  }
+}

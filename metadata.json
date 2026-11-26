@@ -1,0 +1,6 @@
+{
+  "name": "Bayaan — AI Quran & Hifz Companion",
+  "description": "A distraction-free Holy Quran Mushaf reader with real-time AI recitation follow-along, Hifz memorization testing, Tafsir, and synchronized audio playback.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
