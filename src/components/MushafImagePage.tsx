@@ -6,7 +6,7 @@ import { stripTashkeel } from '../utils/arabicMatching';
 import { AyahRosette } from './AyahRosette';
 import { SurahHeaderBanner } from './SurahHeaderBanner';
 
-export type MushafFrameColor = 'emerald' | 'brown' | 'black' | 'original';
+export type MushafFrameColor = 'emerald' | 'brown' | 'gray' | 'original';
 
 interface PageBoxGeometry {
   leftPct: number;
@@ -309,8 +309,8 @@ export const MushafImagePage: React.FC<MushafImagePageProps> = ({
     if (frameColor === 'brown') {
       return 'hue-rotate(165deg) saturate(0.75) brightness(0.96) contrast(1.06)';
     }
-    if (frameColor === 'black') {
-      return 'grayscale(100%) contrast(1.18) brightness(0.96)';
+    if (frameColor === 'gray') {
+      return 'grayscale(100%) contrast(0.92) brightness(1.08)';
     }
     return 'contrast(1.03)';
   }, [theme, frameColor]);
@@ -318,7 +318,7 @@ export const MushafImagePage: React.FC<MushafImagePageProps> = ({
   const borderColorStyle = useMemo(() => {
     if (frameColor === 'emerald') return 'rgba(6, 78, 59, 0.35)';
     if (frameColor === 'brown') return 'rgba(120, 53, 15, 0.38)';
-    if (frameColor === 'black') return 'rgba(24, 24, 27, 0.45)';
+    if (frameColor === 'gray') return 'rgba(107, 114, 128, 0.45)';
     return 'var(--border-hairline)';
   }, [frameColor]);
 
