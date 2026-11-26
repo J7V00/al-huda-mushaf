@@ -6,7 +6,7 @@ import { stripTashkeel } from '../utils/arabicMatching';
 import { AyahRosette } from './AyahRosette';
 import { SurahHeaderBanner } from './SurahHeaderBanner';
 
-export type MushafFrameColor = 'emerald' | 'brown' | 'original';
+export type MushafFrameColor = 'emerald' | 'brown' | 'black' | 'original';
 
 interface PageBoxGeometry {
   leftPct: number;
@@ -298,7 +298,7 @@ export const MushafImagePage: React.FC<MushafImagePageProps> = ({
       ? wordRectsMap.get(activeVoiceWordKey) ?? null
       : null;
 
-  // حساب فلتر الألوان: أخضر زمردي، بني مذهب كلاسيكي، أو الأزرق الأصلي
+  // حساب فلتر الألوان: أخضر زمردي، بني مذهب، أسود فاخر، أو الأزرق الأصلي
   const imgFilter = useMemo(() => {
     if (theme === 'dark') {
       return 'invert(0.92) hue-rotate(130deg) contrast(1.06)';
@@ -307,8 +307,10 @@ export const MushafImagePage: React.FC<MushafImagePageProps> = ({
       return 'hue-rotate(-52deg) saturate(0.95) contrast(1.04)';
     }
     if (frameColor === 'brown') {
-      // تحويل الأزرق/التركواز إلى بني دافئ مع الحفاظ على نقاء الخلفية
       return 'hue-rotate(165deg) saturate(0.75) brightness(0.96) contrast(1.06)';
+    }
+    if (frameColor === 'black') {
+      return 'grayscale(100%) contrast(1.18) brightness(0.96)';
     }
     return 'contrast(1.03)';
   }, [theme, frameColor]);
@@ -316,6 +318,7 @@ export const MushafImagePage: React.FC<MushafImagePageProps> = ({
   const borderColorStyle = useMemo(() => {
     if (frameColor === 'emerald') return 'rgba(6, 78, 59, 0.35)';
     if (frameColor === 'brown') return 'rgba(120, 53, 15, 0.38)';
+    if (frameColor === 'black') return 'rgba(24, 24, 27, 0.45)';
     return 'var(--border-hairline)';
   }, [frameColor]);
 
